@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CipherMind — crack a code nobody knows</title>
+    <meta
+      name="description"
+      content="An onchain Mastermind on Sepolia where the secret code is generated and kept encrypted with FHE. Nobody — not even the creator — can read it."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="disclaimer">
+      This project is not audited, endorsed or operated by Zama. Use at your own risk. Sepolia testnet only — no real
+      money, no betting.
+    </div>
+    <header class="top">
+      <a class="brand" href="#/"><span class="logo">◈</span> CipherMind</a>
+      <nav>
+        <a href="#/">Lobby</a>
+        <a href="#/how">How it works</a>
+        <a id="repo-link" href="https://github.com/" target="_blank" rel="noopener">Code</a>
+      </nav>
+      <button id="connect" class="btn">Connect MetaMask</button>
+    </header>
+    <main id="app"></main>
+    <div id="toast" class="toast hidden"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,803 @@
+{
+ "address": null,
+ "deployTx": null,
+ "chainId": 11155111,
+ "abi": [
+  {
+   "inputs": [],
+   "name": "AlreadyRevealed",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "AlreadySolved",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "BadDuration",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "BadGuessIndex",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "ChallengeClosed",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "ChallengeStillOpen",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "InvalidKMSSignatures",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "NoGuessesLeft",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "NotASolve",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "NotYourPuzzle",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "PuzzleRevealed",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "RevealNotRequested",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes32",
+     "name": "handle",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "address",
+     "name": "sender",
+     "type": "address"
+    }
+   ],
+   "name": "SenderNotAllowedToUseHandle",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "UnknownPuzzle",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "ZamaProtocolUnsupported",
+   "type": "error"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint8[4]",
+     "name": "code",
+     "type": "uint8[4]"
+    }
+   ],
+   "name": "CodeRevealed",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "player",
+     "type": "address"
+    }
+   ],
+   "name": "GaveUp",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "player",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint8",
+     "name": "index",
+     "type": "uint8"
+    },
+    {
+     "indexed": false,
+     "internalType": "bytes32",
+     "name": "solvedHandle",
+     "type": "bytes32"
+    }
+   ],
+   "name": "GuessSubmitted",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "player",
+     "type": "address"
+    }
+   ],
+   "name": "PlayerJoined",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": false,
+     "internalType": "bytes32[]",
+     "name": "handlesList",
+     "type": "bytes32[]"
+    },
+    {
+     "indexed": false,
+     "internalType": "bytes",
+     "name": "abiEncodedCleartexts",
+     "type": "bytes"
+    }
+   ],
+   "name": "PublicDecryptionVerified",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "creator",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "enum CipherMind.Mode",
+     "name": "mode",
+     "type": "uint8"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint64",
+     "name": "deadline",
+     "type": "uint64"
+    }
+   ],
+   "name": "PuzzleCreated",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    },
+    {
+     "indexed": false,
+     "internalType": "bytes32[4]",
+     "name": "codeHandles",
+     "type": "bytes32[4]"
+    }
+   ],
+   "name": "RevealRequested",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "player",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint8",
+     "name": "guesses",
+     "type": "uint8"
+    }
+   ],
+   "name": "Solved",
+   "type": "event"
+  },
+  {
+   "inputs": [],
+   "name": "COLORS",
+   "outputs": [
+    {
+     "internalType": "uint8",
+     "name": "",
+     "type": "uint8"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "MAX_CHALLENGE_DURATION",
+   "outputs": [
+    {
+     "internalType": "uint32",
+     "name": "",
+     "type": "uint32"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "MAX_GUESSES",
+   "outputs": [
+    {
+     "internalType": "uint8",
+     "name": "",
+     "type": "uint8"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "MIN_CHALLENGE_DURATION",
+   "outputs": [
+    {
+     "internalType": "uint32",
+     "name": "",
+     "type": "uint32"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "PEGS",
+   "outputs": [
+    {
+     "internalType": "uint8",
+     "name": "",
+     "type": "uint8"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "confidentialProtocolId",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint32",
+     "name": "duration",
+     "type": "uint32"
+    }
+   ],
+   "name": "createChallenge",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "getChallengeIds",
+   "outputs": [
+    {
+     "internalType": "uint256[]",
+     "name": "",
+     "type": "uint256[]"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    }
+   ],
+   "name": "getCodeHandles",
+   "outputs": [
+    {
+     "internalType": "euint8[4]",
+     "name": "",
+     "type": "bytes32[4]"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    },
+    {
+     "internalType": "address",
+     "name": "player",
+     "type": "address"
+    },
+    {
+     "internalType": "uint8",
+     "name": "index",
+     "type": "uint8"
+    }
+   ],
+   "name": "getGuess",
+   "outputs": [
+    {
+     "internalType": "euint8[4]",
+     "name": "pegs",
+     "type": "bytes32[4]"
+    },
+    {
+     "internalType": "euint8",
+     "name": "exact",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "euint8",
+     "name": "misplaced",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "ebool",
+     "name": "solved",
+     "type": "bytes32"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    },
+    {
+     "internalType": "address",
+     "name": "player",
+     "type": "address"
+    }
+   ],
+   "name": "getGuesses",
+   "outputs": [
+    {
+     "components": [
+      {
+       "internalType": "euint8[4]",
+       "name": "pegs",
+       "type": "bytes32[4]"
+      },
+      {
+       "internalType": "euint8",
+       "name": "exact",
+       "type": "bytes32"
+      },
+      {
+       "internalType": "euint8",
+       "name": "misplaced",
+       "type": "bytes32"
+      },
+      {
+       "internalType": "ebool",
+       "name": "solved",
+       "type": "bytes32"
+      }
+     ],
+     "internalType": "struct CipherMind.GuessRecord[]",
+     "name": "",
+     "type": "tuple[]"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "player",
+     "type": "address"
+    }
+   ],
+   "name": "getPlayerPuzzles",
+   "outputs": [
+    {
+     "internalType": "uint256[]",
+     "name": "",
+     "type": "uint256[]"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    }
+   ],
+   "name": "getPuzzle",
+   "outputs": [
+    {
+     "components": [
+      {
+       "internalType": "address",
+       "name": "creator",
+       "type": "address"
+      },
+      {
+       "internalType": "enum CipherMind.Mode",
+       "name": "mode",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint64",
+       "name": "createdAt",
+       "type": "uint64"
+      },
+      {
+       "internalType": "uint64",
+       "name": "deadline",
+       "type": "uint64"
+      },
+      {
+       "internalType": "bool",
+       "name": "revealRequested",
+       "type": "bool"
+      },
+      {
+       "internalType": "bool",
+       "name": "revealed",
+       "type": "bool"
+      },
+      {
+       "internalType": "uint32",
+       "name": "players",
+       "type": "uint32"
+      },
+      {
+       "internalType": "uint32",
+       "name": "solvers",
+       "type": "uint32"
+      },
+      {
+       "internalType": "uint8[4]",
+       "name": "clearCode",
+       "type": "uint8[4]"
+      }
+     ],
+     "internalType": "struct CipherMind.Puzzle",
+     "name": "",
+     "type": "tuple"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    },
+    {
+     "internalType": "address",
+     "name": "player",
+     "type": "address"
+    }
+   ],
+   "name": "getSession",
+   "outputs": [
+    {
+     "components": [
+      {
+       "internalType": "uint8",
+       "name": "guessCount",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint8",
+       "name": "solvedAt",
+       "type": "uint8"
+      },
+      {
+       "internalType": "bool",
+       "name": "gaveUp",
+       "type": "bool"
+      }
+     ],
+     "internalType": "struct CipherMind.Session",
+     "name": "",
+     "type": "tuple"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    }
+   ],
+   "name": "getSolvers",
+   "outputs": [
+    {
+     "internalType": "address[]",
+     "name": "players",
+     "type": "address[]"
+    },
+    {
+     "internalType": "uint8[]",
+     "name": "scores",
+     "type": "uint8[]"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "player",
+     "type": "address"
+    }
+   ],
+   "name": "getStats",
+   "outputs": [
+    {
+     "components": [
+      {
+       "internalType": "uint32",
+       "name": "played",
+       "type": "uint32"
+      },
+      {
+       "internalType": "uint32",
+       "name": "won",
+       "type": "uint32"
+      },
+      {
+       "internalType": "uint32",
+       "name": "totalWinningGuesses",
+       "type": "uint32"
+      },
+      {
+       "internalType": "uint8",
+       "name": "best",
+       "type": "uint8"
+      }
+     ],
+     "internalType": "struct CipherMind.PlayerStats",
+     "name": "",
+     "type": "tuple"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint8[4]",
+     "name": "clearCode",
+     "type": "uint8[4]"
+    },
+    {
+     "internalType": "bytes",
+     "name": "decryptionProof",
+     "type": "bytes"
+    }
+   ],
+   "name": "publishCode",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "puzzleCount",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    },
+    {
+     "internalType": "address",
+     "name": "player",
+     "type": "address"
+    },
+    {
+     "internalType": "uint8",
+     "name": "index",
+     "type": "uint8"
+    },
+    {
+     "internalType": "bool",
+     "name": "solvedClear",
+     "type": "bool"
+    },
+    {
+     "internalType": "bytes",
+     "name": "decryptionProof",
+     "type": "bytes"
+    }
+   ],
+   "name": "recordSolve",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    }
+   ],
+   "name": "requestReveal",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "startSolo",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    },
+    {
+     "internalType": "externalEuint8[4]",
+     "name": "encryptedPegs",
+     "type": "bytes32[4]"
+    },
+    {
+     "internalType": "bytes",
+     "name": "inputProof",
+     "type": "bytes"
+    }
+   ],
+   "name": "submitGuess",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  }
+ ]
+}
