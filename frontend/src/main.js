@@ -19,7 +19,9 @@ const reader = new JsonRpcProvider(RPC_URL, 11155111, { staticNetwork: true });
 const readGame = ADDRESS ? new Contract(ADDRESS, deployment.abi, reader) : null;
 const app = document.getElementById("app");
 const connectBtn = document.getElementById("connect");
-if (REPO_URL) document.getElementById("repo-link").href = REPO_URL;
+const repoLink = document.getElementById("repo-link");
+if (REPO_URL) repoLink.href = REPO_URL;
+else repoLink.remove();
 
 const state = { account: null, sdk: null, writeGame: null };
 
