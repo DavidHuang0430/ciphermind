@@ -1,0 +1,123 @@
+{
+  "contract": "0x3D97e675831CFCfB2cc40499a2476058e67BaB25",
+  "player": "0xa08D8F494A339033d1f15F63c31b489bEf81F46e",
+  "source": "real web UI in headless Chrome (scripts/frontend-e2e.mjs) against https://ciphermind-cv4.pages.dev/",
+  "puzzleId": "5",
+  "code": [
+    7,
+    7,
+    6,
+    5
+  ],
+  "solvedIn": 5,
+  "allCluesHonest": true,
+  "honestRowsOnScreenshot": 5,
+  "screenshots": [
+    "evidence/screenshots/01-lobby.png",
+    "evidence/screenshots/02-new-game.png",
+    "evidence/screenshots/03-first-clue.png",
+    "evidence/screenshots/04-win-recorded.png",
+    "evidence/screenshots/05-revealed-fairness.png"
+  ],
+  "note": "The onchain round (guesses, recordSolve, requestReveal, publishCode) completed in the original UI run. The Puppeteer wait for the 'verified' heading hit a CDP protocol timeout after publishCode had already succeeded; the fairness screenshot was taken by reopening #/game/5, which showed 5/5 \u2713 honest.",
+  "steps": [
+    {
+      "name": "startSolo",
+      "tx": "0x8383cd5a7473c1469ddac502a1c05cf9a5e42c31c3e99ec1a4587771a830e22e",
+      "link": "https://sepolia.etherscan.io/tx/0x8383cd5a7473c1469ddac502a1c05cf9a5e42c31c3e99ec1a4587771a830e22e",
+      "puzzleId": "5"
+    },
+    {
+      "name": "guess #1",
+      "tx": "0xdaba08a1f77f0c2bba0c0acaeb5b195e9d83e683c0fe1b96798ff52c3aa3f760",
+      "link": "https://sepolia.etherscan.io/tx/0xdaba08a1f77f0c2bba0c0acaeb5b195e9d83e683c0fe1b96798ff52c3aa3f760",
+      "guess": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "exact": 0,
+      "misplaced": 0,
+      "stillPossible": 256
+    },
+    {
+      "name": "guess #2",
+      "tx": "0x63dc3043bf6d95347a2e3ed0392ffbd516a4e368b9206a6214496d57004b1c95",
+      "link": "https://sepolia.etherscan.io/tx/0x63dc3043bf6d95347a2e3ed0392ffbd516a4e368b9206a6214496d57004b1c95",
+      "guess": [
+        6,
+        6,
+        7,
+        6
+      ],
+      "exact": 0,
+      "misplaced": 2,
+      "stillPossible": 19
+    },
+    {
+      "name": "guess #3",
+      "tx": "0x2ddbdc8072b81345530d5835ba37cb8afe2a48f7063905eab1d54cce3809f618",
+      "link": "https://sepolia.etherscan.io/tx/0x2ddbdc8072b81345530d5835ba37cb8afe2a48f7063905eab1d54cce3809f618",
+      "guess": [
+        4,
+        7,
+        6,
+        7
+      ],
+      "exact": 2,
+      "misplaced": 1,
+      "stillPossible": 4
+    },
+    {
+      "name": "guess #4",
+      "tx": "0xad5e008fea44a2227272caabe6ae2452808835c915f22da803e19f8f3c6d38b4",
+      "link": "https://sepolia.etherscan.io/tx/0xad5e008fea44a2227272caabe6ae2452808835c915f22da803e19f8f3c6d38b4",
+      "guess": [
+        5,
+        4,
+        6,
+        7
+      ],
+      "exact": 1,
+      "misplaced": 2,
+      "stillPossible": 1
+    },
+    {
+      "name": "guess #5",
+      "tx": "0x38eab67599c5e5d81db7551f8c5e8a31549090626abf100fba69ce26b18b9ec0",
+      "link": "https://sepolia.etherscan.io/tx/0x38eab67599c5e5d81db7551f8c5e8a31549090626abf100fba69ce26b18b9ec0",
+      "guess": [
+        7,
+        7,
+        6,
+        5
+      ],
+      "exact": 4,
+      "misplaced": 0,
+      "stillPossible": 1
+    },
+    {
+      "name": "recordSolve",
+      "tx": "0x0251777473da74ac6b3f5f9eced9dcacf4c09dc5530d155024ca68a3dc0eabf3",
+      "link": "https://sepolia.etherscan.io/tx/0x0251777473da74ac6b3f5f9eced9dcacf4c09dc5530d155024ca68a3dc0eabf3",
+      "score": 5
+    },
+    {
+      "name": "requestReveal",
+      "tx": "0x8b401264dc7ddf12c0baba7a65acbef80912799d29efb1bce2d36740182ed0ff",
+      "link": "https://sepolia.etherscan.io/tx/0x8b401264dc7ddf12c0baba7a65acbef80912799d29efb1bce2d36740182ed0ff"
+    },
+    {
+      "name": "publishCode",
+      "tx": "0x7e9f7d53494024b9c969b03c2e351a1b0432a952853163c655598a2ec6a6841d",
+      "link": "https://sepolia.etherscan.io/tx/0x7e9f7d53494024b9c969b03c2e351a1b0432a952853163c655598a2ec6a6841d",
+      "code": [
+        7,
+        7,
+        6,
+        5
+      ]
+    }
+  ]
+}

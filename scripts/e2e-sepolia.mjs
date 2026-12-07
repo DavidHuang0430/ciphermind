@@ -32,20 +32,30 @@ const step = (name, receipt, extra = {}) => {
   log.steps.push(entry);
   console.log(`- ${name}${receipt ? `  ${entry.link}` : ""}`, Object.keys(extra).length ? JSON.stringify(extra) : "");
 };
-const send = async (p) => (await p).wait();
+const send = async (p) => {
+  const receipt = await (await p).wait();
+  if (receipt.status !== 1) throw new Error(`tx ${receipt.hash} reverted`);
+  // One extra block: some public RPCs return the receipt before every replica has the state,
+  // so a follow-up eth_call (getGuess) can still see the previous array length.
+  const target = Number(receipt.blockNumber) + 1;
+  while (Number(await provider.getBlockNumber()) < target) await sleep(1200);
+  return receipt;
+};
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function decryptRetry(fn, label) {
+async function retryCall(fn, label, tries = 8, baseMs = 3000) {
   for (let i = 1; ; i++) {
     try {
       return await fn();
     } catch (e) {
-      if (i >= 8) throw e;
-      console.log(`  ${label}: not ready yet (${e?.message?.slice(0, 80)}), retry ${i}`);
-      await sleep(5000 * i);
+      const msg = e?.shortMessage || e?.message || String(e);
+      if (i >= tries) throw e;
+      console.log(`  ${label}: not ready yet (${msg.slice(0, 100)}), retry ${i}`);
+      await sleep(baseMs * i);
     }
   }
 }
+const decryptRetry = (fn, label) => retryCall(fn, label, 8, 5000);
 
 // 1. start
 const r0 = await send(game.startSolo());
@@ -67,7 +77,7 @@ for (let i = 0; i < 10 && solvedIndex < 0; i++) {
     userAddress: signer.address,
   });
   const r = await send(game.submitGuess(id, enc.encryptedValues, enc.inputProof));
-  const [, exactH, misplacedH] = await game.getGuess(id, signer.address, i);
+  const [, exactH, misplacedH] = await retryCall(() => game.getGuess(id, signer.address, i), `getGuess #${i}`);
   const clear = await decryptRetry(
     () =>
       sdk.decryption.decryptValues(
@@ -85,7 +95,7 @@ for (let i = 0; i < 10 && solvedIndex < 0; i++) {
 if (solvedIndex < 0) throw new Error("did not solve in 10 guesses");
 
 // 3. prove the win
-const [, , , solvedH] = await game.getGuess(id, signer.address, solvedIndex);
+const [, , , solvedH] = await retryCall(() => game.getGuess(id, signer.address, solvedIndex), "getGuess solved");
 const pub = await decryptRetry(() => sdk.decryption.decryptPublicValues([solvedH]), "public decrypt");
 const r3 = await send(game.recordSolve(id, signer.address, solvedIndex, pub.clearValues[solvedH], pub.decryptionProof));
 step("recordSolve", r3, { score: solvedIndex + 1 });

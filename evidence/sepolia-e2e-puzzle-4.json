@@ -1,0 +1,226 @@
+{
+  "contract": "0x3D97e675831CFCfB2cc40499a2476058e67BaB25",
+  "player": "0xa08D8F494A339033d1f15F63c31b489bEf81F46e",
+  "startedAt": "2026-12-07T00:02:58.882Z",
+  "steps": [
+    {
+      "name": "startSolo",
+      "tx": "0xac7fdde365a6d0de3d11fbd7973a2db85460762834bfe8e699e06a0219c91e59",
+      "link": "https://sepolia.etherscan.io/tx/0xac7fdde365a6d0de3d11fbd7973a2db85460762834bfe8e699e06a0219c91e59",
+      "gasUsed": "4342056",
+      "puzzleId": "4"
+    },
+    {
+      "name": "guess #1",
+      "tx": "0xdb87937ec2fc5acafd501f178664401298e08422ed75816c68bd3d2b089e45a4",
+      "link": "https://sepolia.etherscan.io/tx/0xdb87937ec2fc5acafd501f178664401298e08422ed75816c68bd3d2b089e45a4",
+      "gasUsed": "4908107",
+      "guess": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "exact": 0,
+      "misplaced": 2,
+      "stillPossible": 936
+    },
+    {
+      "name": "guess #2",
+      "tx": "0x3fc970933fb0dabe60fb69307b3f7d6ec5aea27b1b032d2320910a22f5358245",
+      "link": "https://sepolia.etherscan.io/tx/0x3fc970933fb0dabe60fb69307b3f7d6ec5aea27b1b032d2320910a22f5358245",
+      "gasUsed": "4589559",
+      "guess": [
+        5,
+        6,
+        3,
+        2
+      ],
+      "exact": 0,
+      "misplaced": 3,
+      "stillPossible": 44
+    },
+    {
+      "name": "guess #3",
+      "tx": "0x300479294798128c41f82232b755589598dfb819f7d2c5b1ed79151bf41a7c96",
+      "link": "https://sepolia.etherscan.io/tx/0x300479294798128c41f82232b755589598dfb819f7d2c5b1ed79151bf41a7c96",
+      "gasUsed": "4589575",
+      "guess": [
+        2,
+        5,
+        0,
+        6
+      ],
+      "exact": 1,
+      "misplaced": 2,
+      "stillPossible": 4
+    },
+    {
+      "name": "guess #4",
+      "tx": "0x1cda1e7cbfb2ebd25c1ad62fd8f7e55c02bc7809447c55399ffe07f47af1b61c",
+      "link": "https://sepolia.etherscan.io/tx/0x1cda1e7cbfb2ebd25c1ad62fd8f7e55c02bc7809447c55399ffe07f47af1b61c",
+      "gasUsed": "4589587",
+      "guess": [
+        3,
+        5,
+        6,
+        0
+      ],
+      "exact": 0,
+      "misplaced": 2,
+      "stillPossible": 1
+    },
+    {
+      "name": "guess #5",
+      "tx": "0x11bbfa6d559131eb35876bb001862d4d7a2d88e8da5643f0f993f41c2414dd8c",
+      "link": "https://sepolia.etherscan.io/tx/0x11bbfa6d559131eb35876bb001862d4d7a2d88e8da5643f0f993f41c2414dd8c",
+      "gasUsed": "4589559",
+      "guess": [
+        1,
+        2,
+        5,
+        6
+      ],
+      "exact": 4,
+      "misplaced": 0,
+      "stillPossible": 1
+    },
+    {
+      "name": "recordSolve",
+      "tx": "0x2ec98ba4ec873d696a1f200e41cb1d8325ab6d877e939d5d84f44468086faa2e",
+      "link": "https://sepolia.etherscan.io/tx/0x2ec98ba4ec873d696a1f200e41cb1d8325ab6d877e939d5d84f44468086faa2e",
+      "gasUsed": "625437",
+      "score": 5
+    },
+    {
+      "name": "requestReveal",
+      "tx": "0xd1ffcfc48533a73693c24ca8fec5537ce2941142fe98c0f266da2047ea626000",
+      "link": "https://sepolia.etherscan.io/tx/0xd1ffcfc48533a73693c24ca8fec5537ce2941142fe98c0f266da2047ea626000",
+      "gasUsed": "532771"
+    },
+    {
+      "name": "publishCode",
+      "tx": "0x39b2e2fb9f2e6d46f0d6d7b34b888cce95db4f58838ba0e28bd78ae545ba3924",
+      "link": "https://sepolia.etherscan.io/tx/0x39b2e2fb9f2e6d46f0d6d7b34b888cce95db4f58838ba0e28bd78ae545ba3924",
+      "gasUsed": "509180",
+      "code": [
+        1,
+        2,
+        5,
+        6
+      ]
+    }
+  ],
+  "puzzleId": "4",
+  "codeHandles": [
+    "0x848afb3487fd45e87b610762651bcbe5c0a621d5d3ff0000000000aa36a70200",
+    "0xeab32b37d7054b7354566e03bf0af353a272a56d52ff0000000000aa36a70200",
+    "0x7fe2d90ad1caf8cec3cc085ace9e46e45272457372ff0000000000aa36a70200",
+    "0xa057a24c5bbf0e1fd318266c055b88963b3fccae7bff0000000000aa36a70200"
+  ],
+  "code": [
+    1,
+    2,
+    5,
+    6
+  ],
+  "onchainClearCode": [
+    1,
+    2,
+    5,
+    6
+  ],
+  "session": {
+    "guessCount": 5,
+    "solvedAt": 5
+  },
+  "fairness": [
+    {
+      "guess": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "claimed": {
+        "exact": 0,
+        "misplaced": 2
+      },
+      "recomputed": {
+        "exact": 0,
+        "misplaced": 2
+      },
+      "ok": true
+    },
+    {
+      "guess": [
+        5,
+        6,
+        3,
+        2
+      ],
+      "claimed": {
+        "exact": 0,
+        "misplaced": 3
+      },
+      "recomputed": {
+        "exact": 0,
+        "misplaced": 3
+      },
+      "ok": true
+    },
+    {
+      "guess": [
+        2,
+        5,
+        0,
+        6
+      ],
+      "claimed": {
+        "exact": 1,
+        "misplaced": 2
+      },
+      "recomputed": {
+        "exact": 1,
+        "misplaced": 2
+      },
+      "ok": true
+    },
+    {
+      "guess": [
+        3,
+        5,
+        6,
+        0
+      ],
+      "claimed": {
+        "exact": 0,
+        "misplaced": 2
+      },
+      "recomputed": {
+        "exact": 0,
+        "misplaced": 2
+      },
+      "ok": true
+    },
+    {
+      "guess": [
+        1,
+        2,
+        5,
+        6
+      ],
+      "claimed": {
+        "exact": 4,
+        "misplaced": 0
+      },
+      "recomputed": {
+        "exact": 4,
+        "misplaced": 0
+      },
+      "ok": true
+    }
+  ],
+  "allCluesHonest": true,
+  "finishedAt": "2026-12-07T00:06:36.882Z"
+}

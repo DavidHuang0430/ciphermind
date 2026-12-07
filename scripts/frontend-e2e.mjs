@@ -55,6 +55,7 @@ const browser = await puppeteer.launch({
   executablePath: "/usr/bin/google-chrome",
   headless: true,
   args: ["--no-sandbox"],
+  protocolTimeout: 300_000,
 });
 const page = await browser.newPage();
 await page.setViewport({ width: 1366, height: 900 });

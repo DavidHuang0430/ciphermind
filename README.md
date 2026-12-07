@@ -10,7 +10,11 @@ Guesses and clues are encrypted too. When the game ends the code is publicly dec
 contract verifies, and the app re-checks every clue you received — so the game is both secret **and** provably fair.
 
 - **Live demo:** https://ciphermind-cv4.pages.dev
-- **Contract (Sepolia):** see [`deployments/sepolia/CipherMind.json`](deployments/sepolia/CipherMind.json) and the address in [Deployment](#deployment)
+- **Source:** https://github.com/DavidHuang0430/ciphermind
+- **Contract (Sepolia):** [`0x3D97e675831CFCfB2cc40499a2476058e67BaB25`](https://sepolia.etherscan.io/address/0x3D97e675831CFCfB2cc40499a2476058e67BaB25)
+  - Verified source (Blockscout): https://eth-sepolia.blockscout.com/address/0x3D97e675831CFCfB2cc40499a2476058e67BaB25#code
+  - Verified source (Sourcify): https://repo.sourcify.dev/11155111/0x3D97e675831CFCfB2cc40499a2476058e67BaB25
+  - Deploy tx: [`0xc81b2fa1dbff29b65689db1670e8030d7ebce820fb227de7e5eafcb535bfdbf3`](https://sepolia.etherscan.io/tx/0xc81b2fa1dbff29b65689db1670e8030d7ebce820fb227de7e5eafcb535bfdbf3)
 - **Video pitch:** _link added at submission_
 
 ## Why this game needs FHE
@@ -109,6 +113,14 @@ npm run dev                   # http://localhost:5173 (sets COOP/COEP for multi-
 ```
 
 ### Deployment
+
+The Sepolia deployment used in the live demo:
+
+- Address: `0x3D97e675831CFCfB2cc40499a2476058e67BaB25`
+- Deployer: `0xa08D8F494A339033d1f15F63c31b489bEf81F46e`
+- Two full solo rounds were played and verified onchain (every clue recomputed as honest):
+  - Node SDK: puzzle 4, [`evidence/sepolia-e2e-puzzle-4.json`](evidence/sepolia-e2e-puzzle-4.json)
+  - Live web UI (headless Chrome): puzzle 5, [`evidence/sepolia-e2e-puzzle-5-frontend.json`](evidence/sepolia-e2e-puzzle-5-frontend.json) and [`evidence/screenshots/`](evidence/screenshots/)
 
 ```bash
 # private key in a local file that is never committed (or set the MNEMONIC hardhat var)
