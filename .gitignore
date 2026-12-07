@@ -26,3 +26,6 @@ yarn.lock
 # never commit secrets
 *.key
 secrets/
+
+# The current GitHub token has no `workflow` scope, so Actions files cannot be pushed.
+.github/workflows/
